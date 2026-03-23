@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-courier: "Courier Prime", "Courier New", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0a0800;
+  color: #f5f0e0;
+  overflow-x: hidden;
+}
+
+/* Sun rotation animation */
+@keyframes sun-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sun-rays {
+  animation: sun-rotate 40s linear infinite;
+  transform-origin: center;
+}
+
+/* Scroll bounce */
+@keyframes bounce-down {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 0.6;
+  }
+}
+
+.bounce-arrow {
+  animation: bounce-down 2s ease-in-out infinite;
+}
+
+/* Rough underline utility */
+.rough-underline {
+  text-decoration: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='6'%3E%3Cpath d='M0 3 Q10 1 20 3 Q30 5 40 3 Q50 1 60 3 Q70 5 80 3 Q90 1 100 3 Q110 5 120 3 Q130 1 140 3 Q150 5 160 3 Q170 1 180 3 Q190 5 200 3' stroke='%23e8821a' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: bottom;
+  background-size: 200px 6px;
+  padding-bottom: 6px;
+}
+
+/* Rough divider line */
+.rough-divider {
+  height: 8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='8' preserveAspectRatio='none'%3E%3Cpath d='M0 4 Q20 2 40 5 Q60 7 80 4 Q100 1 120 4 Q140 6 160 3 Q180 1 200 4 Q220 6 240 3 Q260 1 280 4 Q300 7 320 4 Q340 2 360 5 Q380 7 400 4' stroke='%23e8821a' stroke-width='1.5' fill='none' stroke-opacity='0.6'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+  background-size: 400px 8px;
+  opacity: 0.7;
+}
+
+/* Small caps label style */
+.section-label {
+  font-family: var(--font-courier);
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #e8821a;
+}
+
+/* Testimonial card rough border */
+.testimonial-card {
+  position: relative;
+  border: 1px solid rgba(232, 130, 26, 0.35);
+  background: rgba(232, 130, 26, 0.03);
+}
+
+.testimonial-card::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  width: 18px;
+  height: 18px;
+  border-top: 2px solid #e8821a;
+  border-left: 2px solid #e8821a;
+}
+
+.testimonial-card::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  right: -3px;
+  width: 18px;
+  height: 18px;
+  border-bottom: 2px solid #e8821a;
+  border-right: 2px solid #e8821a;
+}
+
+/* Slightly rotated text utility classes */
+.rotate-neg {
+  transform: rotate(-0.7deg);
+}
+
+.rotate-pos {
+  transform: rotate(0.5deg);
+}
+
+.rotate-neg-sm {
+  transform: rotate(-0.3deg);
+}
+
+/* Pull quote style */
+.pull-quote {
+  font-family: var(--font-playfair);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #f5f0e0;
+}
+
+/* Big amber CTA button */
+.cta-button {
+  background-color: #e8821a;
+  color: #0a0800;
+  font-family: var(--font-courier);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 1rem 2.5rem;
+  border: none;
+  cursor: pointer;
+  display: inline-block;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.cta-button:hover {
+  background-color: #c9461a;
+  transform: translateY(-1px);
+}
+
+/* Commandment number */
+.commandment-number {
+  font-family: var(--font-playfair);
+  font-weight: 900;
+  color: #e8821a;
+  line-height: 1;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0800;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e8821a;
+  opacity: 0.4;
+}
